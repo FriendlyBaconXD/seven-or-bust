@@ -1,0 +1,17 @@
+{
+  "name": "Seven or Bust!",
+  "short_name": "Seven or Bust!",
+  "id": "/",
+  "description": "The press-your-luck card game. Flip cards, dodge the duplicate, race to the target score — solo vs bots or online with friends.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#240046",
+  "theme_color": "#7b2ff7",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

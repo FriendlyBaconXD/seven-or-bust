@@ -1,0 +1,20 @@
+# .NET build output
+server/bin/
+server/obj/
+**/bin/
+**/obj/
+
+# Local account data (never commit player accounts)
+accounts.json
+*.tmp
+
+# Node / Electron
+node_modules/
+apps/desktop/dist/
+dist/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vs/
+*.user

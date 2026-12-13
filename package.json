@@ -1,0 +1,14 @@
+{
+  "name": "seven-or-bust",
+  "version": "1.1.0",
+  "description": "Seven or Bust! — press-your-luck card game. Web/PWA + Electron desktop app, with a dedicated .NET online server.",
+  "private": true,
+  "scripts": {
+    "server": "dotnet run --project server/Server.csproj",
+    "server:build": "dotnet build server/Server.csproj",
+    "app": "npm --prefix apps/desktop start",
+    "app:install": "npm --prefix apps/desktop install",
+    "app:dist": "npm --prefix apps/desktop run dist:win",
+    "check": "node --check apps/desktop/main.js && node -e \"JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8')); console.log('manifest OK')\""
+  }
+}

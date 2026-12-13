@@ -1,0 +1,48 @@
+{
+  "name": "seven-or-bust-desktop",
+  "version": "1.1.0",
+  "description": "Seven or Bust! desktop app (Electron shell). Online play connects to a Seven or Bust! dedicated server (default ws://localhost:8787/ws).",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win --x64",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.sevenorbust.app",
+    "productName": "Seven or Bust!",
+    "files": [
+      "main.js",
+      "../../index.html",
+      "../../manifest.webmanifest",
+      "../../sw.js",
+      "../../icons/**"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "artifactName": "SevenOrBust-Setup-${version}.${ext}"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.games"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Game"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
