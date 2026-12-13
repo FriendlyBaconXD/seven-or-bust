@@ -30,6 +30,21 @@ npm run app:dist      # builds a Windows installer/portable (apps/desktop/dist)
 The desktop app loads the same `index.html`; online play defaults to
 `ws://localhost:8787/ws`, so run the server (next section) for multiplayer.
 
+## Downloads
+
+Prebuilt downloads are on the
+[Releases page](https://github.com/FriendlyBaconXD/seven-or-bust/releases):
+
+- **`SevenOrBust-Portable-<version>.exe`** — just double-click to play (no install).
+- **`SevenOrBust-Setup-<version>.exe`** — Windows installer.
+- **`SevenOrBust-Server.zip`** — dedicated online server: unzip, then run
+  `dotnet server/flip7-server.dll` from the unzipped folder and open
+  http://localhost:8787/.
+
+The exes are unsigned, so SmartScreen may warn on first run (More info → Run anyway).
+Cutting a new release is just `git tag vX.Y.Z && git push origin vX.Y.Z` — CI
+builds and attaches everything automatically.
+
 ## Dedicated server (online play + official servers)
 
 Zero-dependency .NET 10 server: static hosting, accounts, room codes,
