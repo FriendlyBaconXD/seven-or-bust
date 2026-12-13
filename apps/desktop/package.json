@@ -4,6 +4,7 @@
   "description": "Seven or Bust! desktop app (Electron shell). Online play connects to a Seven or Bust! dedicated server (default ws://localhost:8787/ws).",
   "main": "main.js",
   "private": true,
+  "author": { "name": "FriendlyBaconXD" },
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder",
@@ -13,7 +14,7 @@
   },
   "devDependencies": {
     "electron": "^31.0.0",
-    "electron-builder": "^24.13.3"
+    "electron-builder": "^26.0.0"
   },
   "build": {
     "appId": "com.sevenorbust.app",
@@ -30,7 +31,11 @@
     },
     "win": {
       "target": ["nsis", "portable"],
-      "artifactName": "SevenOrBust-Setup-${version}.${ext}"
+      "icon": "../../icons/icon-512.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "SevenOrBust-Portable-${version}.${ext}"
     },
     "mac": {
       "target": ["dmg"],
@@ -41,6 +46,7 @@
       "category": "Game"
     },
     "nsis": {
+      "artifactName": "SevenOrBust-Setup-${version}.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     }

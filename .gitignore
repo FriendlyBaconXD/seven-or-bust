@@ -13,6 +13,9 @@ node_modules/
 apps/desktop/dist/
 dist/
 
+# Built app binaries (use GitHub Releases for these)
+*.exe
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

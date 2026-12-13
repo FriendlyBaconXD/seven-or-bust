@@ -3,9 +3,24 @@
 // Packaged builds bundle the same files via electron-builder (see package.json "build").
 const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
+const fs = require('fs');
 
-const iconPath = path.join(__dirname, '..', '..', 'icons', 'icon-512.png');
-const gamePath = path.join(__dirname, '..', '..', 'index.html');
+function firstExisting(candidates) {
+  for (const c of candidates) { if (fs.existsSync(c)) return c; }
+  return candidates[0];
+}
+// Dev layout:  repo/apps/desktop/main.js  -> repo/index.html
+// Packaged:    resources/app/...          -> bundled index.html (several possible roots)
+const iconPath = firstExisting([
+  path.join(__dirname, '..', '..', 'icons', 'icon-512.png'),
+  path.join(__dirname, 'icons', 'icon-512.png'),
+  path.join(__dirname, '..', 'icons', 'icon-512.png')
+]);
+const gamePath = firstExisting([
+  path.join(__dirname, '..', '..', 'index.html'),
+  path.join(__dirname, 'index.html'),
+  path.join(__dirname, '..', 'index.html')
+]);
 
 let mainWindow = null;
 
