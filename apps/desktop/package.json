@@ -6,11 +6,12 @@
   "private": true,
   "author": { "name": "FriendlyBaconXD" },
   "scripts": {
-    "start": "electron .",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win --x64",
-    "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "prepare:public": "node scripts/prepare.js",
+    "start": "node scripts/prepare.js && electron .",
+    "dist": "node scripts/prepare.js && electron-builder",
+    "dist:win": "node scripts/prepare.js && electron-builder --win --x64",
+    "dist:mac": "node scripts/prepare.js && electron-builder --mac",
+    "dist:linux": "node scripts/prepare.js && electron-builder --linux"
   },
   "devDependencies": {
     "electron": "^31.0.0",
@@ -21,10 +22,8 @@
     "productName": "Seven or Bust!",
     "files": [
       "main.js",
-      "../../index.html",
-      "../../manifest.webmanifest",
-      "../../sw.js",
-      "../../icons/**"
+      "public/**",
+      "package.json"
     ],
     "directories": {
       "output": "dist"

@@ -9,17 +9,17 @@ function firstExisting(candidates) {
   for (const c of candidates) { if (fs.existsSync(c)) return c; }
   return candidates[0];
 }
-// Dev layout:  repo/apps/desktop/main.js  -> repo/index.html
-// Packaged:    resources/app/...          -> bundled index.html (several possible roots)
+// Packaged/dev (after scripts/prepare.js): ./public/index.html next to main.js
+// Dev fallback: repo-root ../../index.html when running electron from the repo layout.
 const iconPath = firstExisting([
+  path.join(__dirname, 'public', 'icons', 'icon-512.png'),
   path.join(__dirname, '..', '..', 'icons', 'icon-512.png'),
-  path.join(__dirname, 'icons', 'icon-512.png'),
-  path.join(__dirname, '..', 'icons', 'icon-512.png')
+  path.join(__dirname, 'icons', 'icon-512.png')
 ]);
 const gamePath = firstExisting([
+  path.join(__dirname, 'public', 'index.html'),
   path.join(__dirname, '..', '..', 'index.html'),
-  path.join(__dirname, 'index.html'),
-  path.join(__dirname, '..', 'index.html')
+  path.join(__dirname, 'index.html')
 ]);
 
 let mainWindow = null;

@@ -11,6 +11,7 @@ accounts.json
 # Node / Electron
 node_modules/
 apps/desktop/dist/
+apps/desktop/public/
 dist/
 
 # Built app binaries (use GitHub Releases for these)
